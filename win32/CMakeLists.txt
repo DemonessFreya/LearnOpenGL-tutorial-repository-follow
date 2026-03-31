@@ -5,7 +5,7 @@ project(main)
 set(CMAKE_CXX_STANDARD 20)
 
 # Set source files
-set(SOURCES src/main.cpp src/glad.c)
+set(SOURCES src/main.cpp src/gl.c)
 
 # Define include directories
 include_directories(include)

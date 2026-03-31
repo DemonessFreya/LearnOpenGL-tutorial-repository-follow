@@ -16,21 +16,31 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 # Define the executable
 add_executable(main ${SOURCES})
 
-# Find and link libraries
-find_package(glfw3 REQUIRED)
-find_package(assimp REQUIRED)
+# Fetch and link libraries
+include(FetchContent)
+
+FetchContent_Declare(
+    glfw
+    GIT_REPOSITORY https://github.com/glfw/glfw.git
+    GIT_TAG b00e6a8a88ad1b60c0a045e696301deb92c9a13e
+)
+
+FetchContent_Declare(
+    glm
+    GIT_REPOSITORY https://github.com/g-truc/glm.git
+    GIT_TAG e7970a8b26732f1b0df9690f7180546f8c30e48e
+)
+
+FetchContent_Declare(
+    assimp
+    GIT_REPOSITORY https://github.com/assimp/assimp.git
+    GIT_TAG 8ff005570af857ea4edef31c2c3a033aec5c25bd
+)
+
+FetchContent_MakeAvailable(glfw glm assimp)
 
 # Link libraries to the executable
-target_link_libraries(main PRIVATE glfw assimp)
-
-# List of DLLs to copy (adjust paths as needed)
-set(DLLS_TO_COPY
-    "C:/msys64/mingw64/bin/libgcc_s_seh-1.dll"
-    "C:/msys64/mingw64/bin/libstdc++-6.dll"
-    "C:/msys64/mingw64/bin/libassimp-5.dll"
-    "C:/msys64/mingw64/bin/glfw3.dll"
-    "C:/msys64/mingw64/bin/libwinpthread-1.dll"
-)
+target_link_libraries(main PRIVATE glfw glm assimp)
 
 # List of shader files to copy
 set(SHADERS_TO_COPY
@@ -41,14 +51,6 @@ set(SHADERS_TO_COPY
 # List of resource directories to copy
 set(RESOURCE_DIR_TO_COPY
     "${CMAKE_SOURCE_DIR}/resources"
-)
-
-# Create a directory for the executable and copy the DLLs to the bin/ directory
-add_custom_command(TARGET main POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:main>/lib"
-    COMMAND ${CMAKE_COMMAND} -E copy_if_different
-        ${DLLS_TO_COPY}
-        "$<TARGET_FILE_DIR:main>/lib"
 )
 
 # Copy shader files to the bin/ directory
